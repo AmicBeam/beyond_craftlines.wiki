@@ -20,9 +20,10 @@ Forge/NeoForge 会自动生成 `beyond_craftlines-client.toml` 和 `beyond_craft
 
 | 键 | 默认值 | 范围 | 作用 |
 | --- | ---: | ---: | --- |
-| `recipeIndexMaxPerTick` | `256` | 16–65536 | 两个客户端配方索引阶段各自每 tick 处理的条目上限 |
-| `amountPreviewDelayTicks` | `20` | 1–1200 | 修改目标数量后等待多少 tick 再刷新预览 |
+| `amountPreviewDelayTicks` | `5` | 1–1200 | 修改目标数量后等待多少 tick 再刷新预览 |
 | `recipePreviewDelayTicks` | `5` | 1–1200 | 修改配方或原料选择后等待多少 tick 再刷新预览 |
+| `enableOptimalRecipeSearch` | `true` | boolean | 搜索配方和原料替代方案；关闭后优先使用首选候选，减少规划工作 |
+| `preloadAllRecipeTypes` | `true` | boolean | 首次预热全部受支持类型并持久化；`false` 按有效网络类型预热，切换后目录范围随之变化 |
 | `collapseDuplicateTreeResources` | `true` | boolean | 重复资源仅保留最靠近根的完整节点，其他位置显示跳转引用 |
 
 ## Client `[jei]`
@@ -60,7 +61,7 @@ Forge/NeoForge 会自动生成 `beyond_craftlines-client.toml` 和 `beyond_craft
 
 ## 调优建议
 
-- 客户端打开大型合成树卡顿：先降低 `recipeIndexMaxPerTick`；索引时间会相应增加。
+- 0.6.0 已移除旧 `recipeIndexMaxPerTick` 配置；索引按帧预算推进。大型目录可设 `planning.preloadAllRecipeTypes=false` 按网络类型准备，并通过 [[配方缓存与重载]] 的日志确认阶段。修改已有 ID 的配方／profile 后执行客户端 `/craftlines reload`；不要把服务端 `/reload` 当作本地缓存刷新。
 - 频繁修改数量造成预览抖动：提高两个 preview delay。
 - 服务器希望严格串行：将 `maxConcurrentOrdersPerNetwork` 设为 `1`。
 - 自动规划过早停止：在确认服务器负载允许后逐步提高深度、节点或时间预算。

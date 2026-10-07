@@ -6,7 +6,7 @@
 data/<你的命名空间>/recipe_io_profiles/<名称>.json
 ```
 
-运行 `/reload` 后，服务端重新读取 profile、清除配方规划缓存，并把规范化配置同步给客户端。旧的 `recipe_field_whitelists` 格式不再支持。
+由有权限的玩家／管理员运行服务端 `/reload` 后，服务端重新读取 profile 并把规范化配置同步给客户端。客户端持久化目录仍会复用，因此修改内容但配方 ID 未变时，各受影响玩家还需在自己的聊天框执行 `/craftlines reload`，刷新当前存档／服务器的 JEI 描述和规划缓存；该客户端命令无需 OP。详见 [[配方缓存与重载]]。旧的 `recipe_field_whitelists` 格式不再支持。
 
 ## 最小示例
 
